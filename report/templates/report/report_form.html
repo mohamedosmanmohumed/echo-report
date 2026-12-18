@@ -1,0 +1,310 @@
+{% extends 'report/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h3 class="mb-3">{{ title }}</h3>
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  <div class="card mb-3">
+    <div class="card-header">Patient Information</div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Patient Name</label>
+          {{ form.patient_name }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Registration Number</label>
+          {{ form.reg_no }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Phone</label>
+          {{ form.phone }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Gender</label>
+          {{ form.gender }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Referring Doctor</label>
+          {{ form.ref_doctor }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Clinic Name</label>
+          {{ form.clinic_name }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Location</label>
+          {{ form.location }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card mb-3">
+        <div class="card-header">Dimensions (mm)</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label">IVSDD</label>
+            <div class="input-group">
+              {{ form.ivsdd }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">IVSSD</label>
+            <div class="input-group">
+              {{ form.ivssd }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">LVDD</label>
+            <div class="input-group">
+              {{ form.lvdd }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">LVSD</label>
+            <div class="input-group">
+              {{ form.lvsd }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">LVPWDD</label>
+            <div class="input-group">
+              {{ form.lvpwdd }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">LPWSD</label>
+            <div class="input-group">
+              {{ form.lpwsd }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card mb-3">
+        <div class="card-header">Functional / Chambers</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label">EF%</label>
+            <div class="input-group">
+              {{ form.ef_percent }}
+              <span class="input-group-text">%</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">AOD</label>
+            <div class="input-group">
+              {{ form.aod }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">LAD</label>
+            <div class="input-group">
+              {{ form.lad }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">RAD</label>
+            <div class="input-group">
+              {{ form.rad }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">RVD</label>
+            <div class="input-group">
+              {{ form.rvd }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">TAPSE</label>
+            <div class="input-group">
+              {{ form.tapse }}
+              <span class="input-group-text">mm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Comment</div>
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <small class="text-muted">Auto-fills when all measurements are entered; you can edit or erase.</small>
+        <button type="button" id="interpretNowBtn" class="btn btn-sm btn-outline-primary">Interpret now</button>
+      </div>
+      {{ form.comment }}
+      <div class="form-text">This is editable; click "Interpret now" to regenerate.</div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Conclusion</div>
+    <div class="card-body">
+      {{ form.conclusion }}
+      <div class="form-text">Auto-fills when all measurements are entered; you can edit or erase.</div>
+
+      <hr>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Highlight color</label>
+          {{ form.conclusion_hl_color }}
+          <div class="form-text">Pick any color for highlighted text.</div>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">Highlight lines</label>
+          <div id="conclusionLinesChooser" class="d-flex flex-wrap gap-2"></div>
+          {{ form.conclusion_hl_lines }}
+          <div class="form-text">Click the line buttons to highlight whole lines. You can also use inline highlight by typing &lt;hl&gt;...&lt;/hl&gt; in the text.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a href="{% url 'report_list' %}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+
+<script>
+(function() {
+  const ids = [
+    'id_ivsdd','id_ivssd','id_lvdd','id_lvsd','id_lvpwdd','id_lpwsd',
+    'id_ef_percent','id_aod','id_lad','id_rad','id_rvd','id_tapse','id_gender'
+  ];
+  const commentEl = document.getElementById('id_comment');
+  const conclusionEl = document.getElementById('id_conclusion');
+  const hlLinesEl = document.getElementById('id_conclusion_hl_lines');
+  const chooser = document.getElementById('conclusionLinesChooser');
+  const csrfInput = document.querySelector('input[name="csrfmiddlewaretoken"]');
+
+  function getCsrfToken() {
+    if (csrfInput && csrfInput.value) return csrfInput.value;
+    // fallback to cookie
+    const match = document.cookie.match(/csrftoken=([^;]+)/);
+    return match ? match[1] : '';
+  }
+
+  function allFilled() {
+    return ids.every(id => {
+      const el = document.getElementById(id);
+      return el && String(el.value).trim() !== '';
+    });
+
+  // Build a simple UI for selecting which conclusion lines to highlight
+  function parseSelectedLines() {
+    const val = (hlLinesEl && hlLinesEl.value) ? hlLinesEl.value : '';
+    return new Set(val.split(',').map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n)));
+  }
+
+  function updateSelectedLines(set) {
+    if (hlLinesEl) {
+      const arr = Array.from(set.values()).sort((a,b) => a-b);
+      hlLinesEl.value = arr.join(',');
+    }
+  }
+
+  function rebuildLineButtons() {
+    if (!chooser || !conclusionEl) return;
+    chooser.innerHTML = '';
+    const lines = conclusionEl.value.split('\n');
+    const selected = parseSelectedLines();
+    lines.forEach((line, idx) => {
+      const lineNo = idx + 1;
+      if (line.trim() === '') return; // skip empty lines
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm ' + (selected.has(lineNo) ? 'btn-warning' : 'btn-outline-secondary');
+      btn.textContent = 'Line ' + lineNo;
+      btn.title = line.length > 60 ? line.slice(0,60) + '…' : line;
+      btn.addEventListener('click', () => {
+        const sel = parseSelectedLines();
+        if (sel.has(lineNo)) sel.delete(lineNo); else sel.add(lineNo);
+        updateSelectedLines(sel);
+        rebuildLineButtons();
+      });
+      chooser.appendChild(btn);
+    });
+  }
+
+  if (conclusionEl) {
+    conclusionEl.addEventListener('input', () => {
+      // Rebuild when text changes so line numbers stay accurate
+      rebuildLineButtons();
+    });
+  }
+
+  // Initialize on load
+  rebuildLineButtons();
+  }
+
+  let userTouchedComment = false;
+  let userTouchedConclusion = false;
+  if (commentEl) commentEl.addEventListener('input', () => { userTouchedComment = true; });
+  if (conclusionEl) conclusionEl.addEventListener('input', () => { userTouchedConclusion = true; });
+  if (hlLinesEl) hlLinesEl.addEventListener('input', () => { userTouchedConclusion = true; });
+
+  function maybeAutofill() {
+    if (!allFilled()) return;
+    const payload = new URLSearchParams();
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) payload.append(id.replace('id_', ''), el.value);
+    });
+    payload.append('__preview__', '1');
+    fetch(window.location.href, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'X-CSRFToken': getCsrfToken(),
+      },
+      body: payload
+    })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(resp => {
+        if (!userTouchedComment && commentEl && resp.comment) commentEl.value = resp.comment;
+        if (!userTouchedConclusion && conclusionEl && resp.conclusion) conclusionEl.value = resp.conclusion;
+      })
+      .catch(() => {});
+  }
+
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', maybeAutofill);
+    if (el) el.addEventListener('blur', maybeAutofill);
+    if (el) el.addEventListener('input', () => { setTimeout(maybeAutofill, 50); });
+  });
+
+  const interpretBtn = document.getElementById('interpretNowBtn');
+  if (interpretBtn) {
+    interpretBtn.addEventListener('click', () => {
+      if (!allFilled()) {
+        alert('Please complete all measurement fields first.');
+        return;
+      }
+      // Temporarily allow overwrite on explicit click
+      userTouchedComment = false;
+      userTouchedConclusion = false;
+      maybeAutofill();
+    });
+  }
+})();
+</script>
+{% endblock %}

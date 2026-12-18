@@ -1,0 +1,81 @@
+{% extends 'report/base.html' %}
+{% block title %}Report Detail{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Report: {{ r.patient_name }} ({{ r.reg_no }})</h3>
+  <div class="d-flex gap-2">
+    <a href="{% url 'report_update' r.pk %}" class="btn btn-primary">Edit</a>
+    <a href="{% url 'report_pdf' r.pk %}" class="btn btn-outline-secondary" target="_blank" rel="noopener noreferrer">Download as PDF</a>
+    <a href="{% url 'report_list' %}" class="btn btn-secondary">Back</a>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header">Patient Information</div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-4"><strong>Patient Name:</strong> {{ r.patient_name }}</div>
+      <div class="col-md-4"><strong>Reg No:</strong> {{ r.reg_no }}</div>
+      <div class="col-md-4"><strong>Gender:</strong> {{ r.get_gender_display }}</div>
+      <div class="col-md-4"><strong>Phone:</strong> {{ r.phone }}</div>
+      <div class="col-md-4"><strong>Ref Doctor:</strong> {{ r.ref_doctor }}</div>
+      <div class="col-md-4"><strong>Clinic:</strong> {{ r.clinic_name }}</div>
+      <div class="col-md-4"><strong>Location:</strong> {{ r.location }}</div>
+      <div class="col-md-4"><strong>Created:</strong> {{ r.created_at|date:'Y-m-d H:i' }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">Dimensions (mm)</div>
+      <table class="table table-bordered mb-0">
+        <tbody>
+          <tr><th>IVSDD</th><td>{{ r.ivsdd }} mm</td></tr>
+          <tr><th>IVSSD</th><td>{{ r.ivssd }} mm</td></tr>
+          <tr><th>LVDD</th><td>{{ r.lvdd }} mm</td></tr>
+          <tr><th>LVSD</th><td>{{ r.lvsd }} mm</td></tr>
+          <tr><th>LVPWDD</th><td>{{ r.lvpwdd }} mm</td></tr>
+          <tr><th>LPWSD</th><td>{{ r.lpwsd }} mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">Functional / Chambers</div>
+      <table class="table table-bordered mb-0">
+        <tbody>
+          <tr><th>EF%</th><td>{{ r.ef_percent }} %</td></tr>
+          <tr><th>AOD</th><td>{{ r.aod }} mm</td></tr>
+          <tr><th>LAD</th><td>{{ r.lad }} mm</td></tr>
+          <tr><th>RAD</th><td>{{ r.rad }} mm</td></tr>
+          <tr><th>RVD</th><td>{{ r.rvd }} mm</td></tr>
+          <tr><th>TAPSE</th><td>{{ r.tapse }} mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header">Comment (Auto-Generated)</div>
+  <div class="card-body">
+    <pre class="mb-0" style="white-space:pre-wrap; font-size:1.25rem; line-height:1.6;">{{ r.comment }}</pre>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header">Conclusion</div>
+  <div class="card-body">
+    <pre class="mb-0" style="white-space:pre-wrap; font-size:1.25rem; line-height:1.65;">{{ r.conclusion }}</pre>
+  </div>
+</div>
+
+<div class="d-flex gap-2">
+  <a href="{% url 'report_update' r.pk %}" class="btn btn-primary">Edit</a>
+  <a href="{% url 'report_delete' r.pk %}" class="btn btn-danger">Delete</a>
+  <a href="{% url 'report_list' %}" class="btn btn-secondary">Back</a>
+</div>
+{% endblock %}
